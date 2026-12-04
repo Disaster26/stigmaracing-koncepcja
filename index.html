@@ -47,7 +47,7 @@ h3{font-size:25px}
 /* nagłówek */
 .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E3E6EA;height:var(--hh)}
 .top .wrap{height:100%;display:flex;align-items:center;gap:28px}
-.logo img{height:32px;width:auto}
+.logo img{height:40px;width:auto}
 .menu{display:flex;gap:24px;margin-left:auto}
 .menu a{font:600 15px/1 Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:8px 0;position:relative;white-space:nowrap}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--sz);transform:skewX(-35deg) scaleX(0);transform-origin:left;transition:transform .2s}
@@ -67,8 +67,18 @@ h3{font-size:25px}
 .kol-b .hero h1 em{color:var(--a)}
 .hero p{font-size:clamp(17px,1.25vw,20px);color:#D3D8DE;max-width:33em;margin:20px 0 30px}
 .akcje{display:flex;flex-wrap:wrap;gap:12px}
-.hero-foto{margin:0;position:relative;max-width:620px;justify-self:end}
-.hero-foto img{clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%)}
+.hero-foto{margin:0;position:relative;max-width:620px;width:100%;justify-self:end}
+.hf-ram{position:relative;aspect-ratio:61/30;overflow:hidden;background:#0E1113;clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%)}
+.slajd{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slajd.akt{opacity:1}
+.slajd img{width:100%;height:100%;object-fit:cover}
+.hf-k{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.hf-k button{width:44px;border:0;background:transparent;cursor:pointer;padding:10px 0;display:block}
+.hf-k i{display:block;height:4px;background:rgba(255,255,255,.35);transform:skewX(-35deg);transition:background .3s}
+.hf-k button[aria-current=true] i{background:var(--a)}
+.hero-tel{display:inline-block;margin-top:18px;color:#D3D8DE;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.hero-tel:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.slajd{transition:none}}
 .hero-foto::before{content:"";position:absolute;left:-14px;top:-14px;width:28%;height:28%;border-left:3px solid var(--a);border-top:3px solid var(--a);clip-path:polygon(0 0,100% 0,0 100%)}
 /* sekcje */
 section{padding:clamp(60px,7.5vw,108px) 0}
@@ -136,9 +146,9 @@ section{padding:clamp(60px,7.5vw,108px) 0}
 .gal-nag p{margin:10px 0 0;color:var(--szary-t)}
 .galeria{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,24vw,340px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;padding:0 max(20px,(100vw - 1240px)/2)}
 .galeria::-webkit-scrollbar{display:none}
-.galeria button,.rea-siatka button{scroll-snap-align:center;border:0;padding:0;background:#ccc;aspect-ratio:1;cursor:zoom-in;overflow:hidden;display:block;width:100%}
-.galeria img,.rea-siatka img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.galeria button:hover img,.rea-siatka button:hover img{transform:scale(1.04)}
+.galeria button,.rea-siatka button,.rp-siatka button{scroll-snap-align:center;border:0;padding:0;background:#ccc;aspect-ratio:1;cursor:zoom-in;overflow:hidden;display:block;width:100%}
+.galeria img,.rea-siatka img,.rp-siatka img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.galeria button:hover img,.rea-siatka button:hover img,.rp-siatka button:hover img{transform:scale(1.04)}
 .rea-siatka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .rea-siatka button:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
 /* proces */
@@ -248,7 +258,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sz-d);outline-of
 /* stopka */
 footer{background:var(--graf);color:#AEB4BD;padding:56px 0 28px;font-size:15px}
 .st-siatka{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
-footer img{height:30px;width:auto;margin-bottom:16px}
+footer img{height:36px;width:auto;margin-bottom:16px}
 footer p{margin:0;max-width:24em}
 footer h4{font:700 19px/1 BC,sans-serif;letter-spacing:.04em;color:#fff;margin:0 0 14px;text-transform:uppercase}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -347,7 +357,7 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
 @media (max-width:1100px){
  :root{--hh:62px}
  .menu,.zam-top{display:none}
- .logo img{height:26px}
+ .logo img{height:34px}
  .burger{display:block}
  .panel{position:fixed;inset:calc(var(--hh) + 38px) 0 auto 0;background:#fff;border-bottom:3px solid var(--sz);padding:10px 20px 22px;box-shadow:0 20px 40px rgba(0,0,0,.18);max-height:calc(100svh - var(--hh) - 38px);overflow:auto}
  .panel.otw{display:block}
@@ -359,12 +369,20 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
  .podsum{position:static}
 }
 @media (max-width:900px){
- .hero{display:block;min-height:0}
- .hero::after{background:linear-gradient(180deg,rgba(16,19,22,.8) 0,rgba(16,19,22,.88) 100%)}
- .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 0 36px}
+ .hero{display:flex;align-items:flex-end;min-height:calc(100svh - var(--hh) - 38px)}
+ .hero-tlo,.hero::before{display:none}
+ .hero::after{pointer-events:none;background:linear-gradient(180deg,rgba(16,19,22,.35) 0,rgba(16,19,22,0) 18%,rgba(16,19,22,.25) 34%,rgba(16,19,22,.86) 56%,rgba(16,19,22,.96) 100%)}
+ .hero .wrap{position:static;z-index:auto;display:block;padding:0 0 26px}
+ .hero .tekst{position:relative;z-index:2}
+ .hero-foto{position:absolute;inset:0;margin:0;max-width:none;z-index:0}
+ .hero-foto::before{display:none}
+ .hf-ram{position:absolute;inset:0;aspect-ratio:auto;clip-path:none}
+ .slajd img{object-position:50% 20%}
+ .hf-k{position:absolute;top:10px;right:16px;margin:0;z-index:3}
+ .hero .dl{display:none}
+ .hero-tel{margin-top:14px}
  .hero h1{font-size:clamp(34px,9.6vw,54px)}
  .hero p{font-size:16.5px;margin:14px 0 24px;line-height:1.5}
- .hero-foto{justify-self:stretch;max-width:none;margin-left:14px}
  .akcje .btn{flex:1 1 auto}
  .sc-siatka,.pz-siatka{grid-template-columns:minmax(0,1fr)}
  .team .wrap,.pr-siatka,.ph-f .wrap,.ps-siatka,.pp-siatka,.om-siatka,.kontakt .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -409,6 +427,91 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
 
 .dzieki{scroll-margin-top:calc(var(--hh) + 60px)}
 
+/* strona główna: kategorie */
+.kat-dwie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:64px}
+.kat-k{position:relative;display:flex;align-items:flex-end;min-height:280px;overflow:hidden;color:#fff;text-decoration:none;background:var(--graf);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.kat-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.kat-k:hover img{transform:scale(1.03)}
+.kat-k::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,19,22,0) 15%,rgba(16,19,22,.88) 75%)}
+.kat-k div{position:relative;z-index:1;padding:26px}
+.kat-k h3{font-size:36px}
+.kat-k p{margin:8px 0 14px;color:#D3D8DE;font-size:16px;max-width:30em}
+/* kolekcja: opis kategorii */
+.filtr-t{margin-top:-16px}
+.filtr-t button{background:transparent;box-shadow:inset 0 0 0 2px #D3D8DD;font-size:14px;padding:11px 16px}
+.filtr-t button[aria-pressed=true]{box-shadow:none}
+.kat-opis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--szary);margin-bottom:34px}
+.kat-opis:has(.ko-foto[hidden]){grid-template-columns:minmax(0,1fr)}
+.ko-foto[hidden]{display:none}
+.ko-foto img{width:100%;height:100%;min-height:220px;object-fit:cover}
+.ko-tekst{padding:clamp(22px,3vw,34px);border-left:5px solid var(--sz)}
+.ko-tekst h2{font-size:clamp(28px,2.6vw,38px)}
+.ko-tekst p{margin:10px 0 0;color:#3A3F47;max-width:46em}
+.ko-tekst .ko-t{color:var(--tekst);font-weight:600}
+.brak-p{background:var(--szary);padding:20px 24px;margin:0}
+/* produkt: zmiany, materiały, realizacje, tabela */
+.mat-p{font-size:16px;color:#3A3F47}
+.mat-p a,.rozm a{color:var(--sz-d);font-weight:600}
+.zm-l{margin:10px 0 0;padding-left:20px;color:#DDE1E6;display:grid;gap:4px}
+.zm-l a{color:#fff}
+.real-p{background:var(--szary)}
+.rp-siatka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rp-siatka.rp-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kat-k .sc-l{margin:0}
+.tr-siatka{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:48px;align-items:start}
+.tr-box{border:1px solid #E3E6EA;padding:clamp(14px,2vw,24px);overflow-x:auto}
+.tabela-r{width:100%;border-collapse:collapse;font-size:15.5px}
+.tabela-r caption{text-align:left;font:700 21px/1.1 BC,sans-serif;margin-bottom:12px}
+.tabela-r th,.tabela-r td{padding:11px 10px;border-bottom:1px solid #E3E6EA;text-align:center}
+.tabela-r thead th{font:600 12.5px/1.25 Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--szary-t);vertical-align:bottom}
+.tabela-r tbody th{text-align:left;font-weight:700}
+.tabela-r tbody tr:nth-child(odd){background:#F6F8F7}
+.tr-uw{font-size:13.5px;color:var(--szary-t);margin:12px 0 0;border-left:3px solid var(--sz);padding-left:10px}
+/* materiały */
+.mat-siatka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mat{background:var(--szary);padding:28px;scroll-margin-top:calc(var(--hh) + 24px)}
+.mat:target{box-shadow:inset 0 0 0 3px var(--a)}
+.mat-n{display:flex;gap:14px;align-items:center}
+.mat h2{font-size:27px}
+.mat>p{margin:16px 0 0;color:#3A3F47}
+.mat .lista{margin:16px 0}
+.mat-w{font-size:15px;margin:0}
+.mat-w a{color:var(--sz-d);font-weight:600}
+.sublim{background:var(--sz);color:var(--graf)}
+.sublim .lista li::before{background:var(--graf)}
+.sb-siatka{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.sublim .pod{color:#1B2622}
+/* formularz: zmiany w modelu */
+.dod-p{margin:0;font-weight:600}
+.zm-chipy,.rekawy{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-block;cursor:pointer;font-weight:600;gap:0}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;border:2px solid #D3D8DD;padding:10px 16px;font-size:15px;transition:background .15s,border-color .15s}
+.chip input:checked+span{border-color:var(--graf);background:var(--graf);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--sz-d);outline-offset:2px}
+.zm-pole{display:none;gap:8px;padding:14px 16px;background:#F6F8F7;border-left:4px solid var(--sz)}
+.zm-pole.wid{display:grid}
+.zm-pole small{font-weight:400;color:var(--szary-t);font-size:14px}
+.zm-pole a{color:var(--sz-d);font-weight:600}
+.zm-et{font-weight:600;font-size:15px}
+.tab-l{font-weight:400;color:var(--szary-t);font-size:13px}
+@media (max-width:900px){
+ .kat-dwie{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:48px}
+ .kat-k{min-height:230px}
+ .kat-opis,.tr-siatka,.sb-siatka{grid-template-columns:minmax(0,1fr);gap:24px}
+ .ko-foto img{min-height:0;aspect-ratio:1220/350}
+ .mat-siatka{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rp-siatka,.rp-siatka.rp-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rp-3 button:first-child{grid-column:span 2;aspect-ratio:2/1}
+}
+@media (max-width:600px){
+ .mat-siatka{grid-template-columns:minmax(0,1fr)}
+ .zm-pole.rz.wid{grid-template-columns:minmax(0,1fr)}
+ .tabela-r{font-size:14.5px}
+ .tabela-r th,.tabela-r td{padding:10px 6px}
+ .kat-k h3{font-size:30px}
+}
+
 </style>
 </head>
 <body>
@@ -419,12 +522,12 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
 </div>
 <header class="top">
  <div class="wrap">
-  <a class="logo" href="index.html" aria-label="STIGMA Racing - strona główna"><img src="img/logo.webp" width="538" height="103" alt="STIGMA Racing"></a>
-  <nav class="menu" aria-label="Menu główne"><a href="index.html" class="akt" aria-current="page">Start</a><a href="kolekcja.html">Kolekcja</a><a href="custom.html">Custom i teamy</a><a href="realizacje.html">Realizacje</a><a href="o-marce.html">O marce</a><a href="kontakt.html">Kontakt</a></nav>
+  <a class="logo" href="index.html" aria-label="STIGMA Racing - strona główna"><img src="img/logo-stigma.svg" width="1091" height="304" alt="STIGMA Racing"></a>
+  <nav class="menu" aria-label="Menu główne"><a href="index.html" class="akt" aria-current="page">Start</a><a href="kolekcja.html">Kolekcja</a><a href="materialy.html">Materiały</a><a href="custom.html">Custom i teamy</a><a href="realizacje.html">Realizacje</a><a href="o-marce.html">O marce</a><a href="kontakt.html">Kontakt</a></nav>
   <a class="btn btn-a zam-top" href="zamow.html">Zamów</a>
   <button class="burger" aria-label="Otwórz menu" aria-expanded="false"><span></span><span></span><span></span></button>
  </div>
- <nav class="panel" aria-label="Menu mobilne"><a href="index.html" class="akt" aria-current="page">Start</a><a href="kolekcja.html">Kolekcja</a><a href="custom.html">Custom i teamy</a><a href="realizacje.html">Realizacje</a><a href="o-marce.html">O marce</a><a href="kontakt.html">Kontakt</a><a class="btn btn-a" href="zamow.html">Zamów strój</a><a class="ptel" href="tel:+48664969277">Zadzwoń: 664 969 277</a></nav>
+ <nav class="panel" aria-label="Menu mobilne"><a href="index.html" class="akt" aria-current="page">Start</a><a href="kolekcja.html">Kolekcja</a><a href="materialy.html">Materiały</a><a href="custom.html">Custom i teamy</a><a href="realizacje.html">Realizacje</a><a href="o-marce.html">O marce</a><a href="kontakt.html">Kontakt</a><a class="btn btn-a" href="zamow.html">Zamów strój</a><a class="ptel" href="tel:+48664969277">Zadzwoń: 664 969 277</a></nav>
 </header>
 <main>
 
@@ -433,10 +536,11 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
  <div class="wrap">
   <div class="tekst">
    <h1>Odzież MX, Enduro i DH szyta pod <em>Twoją ekipę</em></h1>
-   <p>Polska marka STIGMA z Bielska-Białej. Uszyjemy strój z kolekcji, dodamy ksywkę, numer i logo sponsora albo zaprojektujemy grafikę od zera - dla jednego zawodnika i dla całego teamu.</p>
+   <p>Polska marka STIGMA z Bielska-Białej. Uszyjemy strój z kolekcji, dodamy ksywkę, numer i logo sponsora albo zaprojektujemy grafikę od zera<span class="dl"> - dla jednego zawodnika i dla całego teamu</span>.</p>
    <div class="akcje"><a class="btn btn-a" href="zamow.html?dla=team">Zamów strój dla ekipy</a><a class="btn btn-o" href="kolekcja.html">Zobacz kolekcję</a></div>
+   <a class="hero-tel" href="tel:+48664969277">Wolisz zadzwonić? 664 969 277</a>
   </div>
-  <figure class="hero-foto"><img src="img/custom-zawodnik.webp" width="1200" height="750" alt="Zawodnik motocross w stroju STIGMA z indywidualną grafiką"></figure>
+  <figure class="hero-foto"><div class="hf-ram"><picture class="slajd akt"><source media="(max-width:900px)" srcset="img/h-m-1.webp"><img src="img/custom-zawodnik.webp" width="1220" height="600" alt="Zawodnik motocross w stroju STIGMA z indywidualną grafiką" fetchpriority="high"></picture><picture class="slajd"><source media="(max-width:900px)" srcset="img/h-m-2.webp"><img src="img/moto-woda.webp" width="1220" height="600" alt="Motocross w stroju STIGMA w terenie" loading="lazy"></picture><picture class="slajd"><source media="(max-width:900px)" srcset="img/h-m-3.webp"><img src="img/bike-szlak.webp" width="1220" height="600" alt="Rowerzystka enduro w stroju STIGMA na szlaku" loading="lazy"></picture></div><div class="hf-k" role="group" aria-label="Zdjęcia"><button type="button" aria-label="Zdjęcie 1" aria-current="true"><i></i></button><button type="button" aria-label="Zdjęcie 2"><i></i></button><button type="button" aria-label="Zdjęcie 3"><i></i></button></div></figure>
  </div>
 </section>
 
@@ -446,7 +550,7 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
   <p class="pod">Trzy drogi, jeden formularz. Na każdym etapie możesz zadzwonić: <a href="tel:+48664969277">664 969 277</a>.</p>
   <div class="sc-siatka">
    <a class="sc" href="kolekcja.html"><div class="sc-f"><img src="img/p-spodnie-noise-1.webp" width="800" height="800" alt="Spodnie NOISE z kolekcji STIGMA" loading="lazy"></div><span class="hx">01</span><h3>Model z kolekcji</h3><p>Wybierasz gotowy model i rozmiar. Każdy ma pełny opis: materiał, ochraniacze, krój.</p><span class="sc-l">Przeglądaj kolekcję</span></a>
-   <a class="sc" href="zamow.html?grafika=dodatki"><div class="sc-f"><img src="img/p-koszulka-rift-2.webp" width="800" height="800" alt="Koszulka RIFT z nazwiskiem i numerem 41 na plecach" loading="lazy"></div><span class="hx">02</span><h3>Model z Twoimi dodatkami</h3><p>Ksywka na plecach, numer startowy, logo sponsora, inne kolory. Wybierasz model z kolekcji i dopisujesz, co ma się na nim znaleźć.</p><span class="sc-l">Spersonalizuj model</span></a>
+   <a class="sc" href="zamow.html?grafika=dodatki"><div class="sc-f"><img src="img/p-koszulka-rift-2.webp" width="800" height="800" alt="Koszulka RIFT z nazwiskiem i numerem 41 na plecach" loading="lazy"></div><span class="hx">02</span><h3>Model ze zmianami</h3><p>Wzór z kolekcji, a w nim inne kolory, logotypy, ksywka i numer, długość rękawów albo inny materiał.</p><span class="sc-l">Spersonalizuj model</span></a>
    <a class="sc sc-mocna" href="zamow.html?dla=team&amp;grafika=od-zera"><div class="sc-f"><img src="img/g-8.webp" width="720" height="720" alt="Zawodniczka w turkusowym stroju STIGMA z rowerem" loading="lazy"></div><span class="hx">03</span><h3>Grafika od zera dla teamu</h3><p>Projektujemy całą grafikę dla Twojej ekipy, klubu albo firmy. Każda osoba dostaje swój rozmiar, imię i numer.</p><span class="sc-l">Zapytaj o projekt</span></a>
   </div>
  </div>
@@ -471,8 +575,9 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
 
 <section id="kolekcja" aria-labelledby="kl-h">
  <div class="wrap">
-  <div class="naglowek"><div><h2 id="kl-h">Kolekcja</h2><p>Każdy model możesz zamówić tak, jak jest, albo z własną grafiką.</p></div><div class="strzalki"><button data-przewin="-1" data-cel="tasma" aria-label="Poprzednie">&lsaquo;</button><button data-przewin="1" data-cel="tasma" aria-label="Następne">&rsaquo;</button></div></div>
-  <div class="tasma" id="tasma"><a class="prod" href="produkt-spodnie-rift.html" data-kat="moto"><div class="foto"><img src="img/p-spodnie-rift-1.webp" width="800" height="800" alt="Spodnie RIFT" loading="lazy"><img src="img/p-spodnie-rift-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Spodnie RIFT</h3><div class="cena">449 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-koszulka-rift.html" data-kat="moto"><div class="foto"><img src="img/p-koszulka-rift-1.webp" width="800" height="800" alt="Koszulka RIFT" loading="lazy"><img src="img/p-koszulka-rift-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Koszulka RIFT</h3><div class="cena">159 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-spodnie-noise.html" data-kat="moto"><div class="foto"><img src="img/p-spodnie-noise-1.webp" width="800" height="800" alt="Spodnie NOISE" loading="lazy"><img src="img/p-spodnie-noise-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Spodnie NOISE</h3><div class="cena">439 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-koszulka-noise.html" data-kat="moto"><div class="foto"><img src="img/p-koszulka-noise-1.webp" width="800" height="800" alt="Koszulka NOISE" loading="lazy"><img src="img/p-koszulka-noise-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Koszulka NOISE</h3><div class="cena">139 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-szorty-flex.html" data-kat="bike"><div class="foto"><img src="img/p-szorty-flex-1.webp" width="789" height="800" alt="Szorty Flex" loading="lazy"><img src="img/p-szorty-flex-2.webp" width="789" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Szorty Flex</h3><div class="cena">299 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-szorty-uphill.html" data-kat="bike"><div class="foto"><img src="img/p-szorty-uphill-1.webp" width="800" height="800" alt="Szorty Uphill" loading="lazy"><img src="img/p-szorty-uphill-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Szorty Uphill</h3><div class="cena">279 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-uphill-jersey.html" data-kat="bike"><div class="foto"><img src="img/p-uphill-jersey-1.webp" width="800" height="800" alt="Uphill jersey" loading="lazy"><img src="img/p-uphill-jersey-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Uphill jersey</h3><div class="cena">129 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-flex-jersey.html" data-kat="bike"><div class="foto"><img src="img/p-flex-jersey-1.webp" width="789" height="800" alt="Flex jersey" loading="lazy"><img src="img/p-flex-jersey-2.webp" width="789" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Flex jersey</h3><div class="cena">139 zł<span>Szczegóły</span></div></a></div>
+  <div class="kat-dwie"><a class="kat-k" href="kolekcja.html?k=moto"><img src="img/kat-moto.webp" width="1220" height="350" alt="" loading="lazy"><div><h3>Moto / ATV</h3><p>Stroje na motocross, enduro i quada, tworzone razem z zawodnikami.</p><span class="sc-l">Zobacz modele</span></div></a><a class="kat-k" href="kolekcja.html?k=bike"><img src="img/kat-bike.webp" width="1220" height="350" alt="" loading="lazy"><div><h3>Bike</h3><p>Odzież na rower enduro, trail i DH: lekkie szorty z wodoodpornej tkaniny 4-WAY STRETCH i termoaktywne koszulki, które szybko odprowadzają wilgoć.</p><span class="sc-l">Zobacz modele</span></div></a></div>
+  <div class="naglowek"><div><h2 id="kl-h">Kolekcja</h2><p>Każdy model możesz zamówić tak, jak jest, albo ze zmianami: kolory, logotypy, ksywka, rękawy, materiał.</p></div><div class="strzalki"><button data-przewin="-1" data-cel="tasma" aria-label="Poprzednie">&lsaquo;</button><button data-przewin="1" data-cel="tasma" aria-label="Następne">&rsaquo;</button></div></div>
+  <div class="tasma" id="tasma"><a class="prod" href="produkt-spodnie-rift.html" data-kat="moto" data-typ="spodnie"><div class="foto"><img src="img/p-spodnie-rift-1.webp" width="800" height="800" alt="Spodnie RIFT" loading="lazy"><img src="img/p-spodnie-rift-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Spodnie RIFT</h3><div class="cena">449 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-koszulka-rift.html" data-kat="moto" data-typ="koszulki"><div class="foto"><img src="img/p-koszulka-rift-1.webp" width="800" height="800" alt="Koszulka RIFT" loading="lazy"><img src="img/p-koszulka-rift-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Koszulka RIFT</h3><div class="cena">159 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-spodnie-noise.html" data-kat="moto" data-typ="spodnie"><div class="foto"><img src="img/p-spodnie-noise-1.webp" width="800" height="800" alt="Spodnie NOISE" loading="lazy"><img src="img/p-spodnie-noise-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Spodnie NOISE</h3><div class="cena">439 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-koszulka-noise.html" data-kat="moto" data-typ="koszulki"><div class="foto"><img src="img/p-koszulka-noise-1.webp" width="800" height="800" alt="Koszulka NOISE" loading="lazy"><img src="img/p-koszulka-noise-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Moto / ATV</div><h3>Koszulka NOISE</h3><div class="cena">139 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-szorty-flex.html" data-kat="bike" data-typ="szorty"><div class="foto"><img src="img/p-szorty-flex-1.webp" width="789" height="800" alt="Szorty Flex" loading="lazy"><img src="img/p-szorty-flex-2.webp" width="789" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Szorty Flex</h3><div class="cena">299 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-szorty-uphill.html" data-kat="bike" data-typ="szorty"><div class="foto"><img src="img/p-szorty-uphill-1.webp" width="800" height="800" alt="Szorty Uphill" loading="lazy"><img src="img/p-szorty-uphill-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Szorty Uphill</h3><div class="cena">279 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-uphill-jersey.html" data-kat="bike" data-typ="koszulki"><div class="foto"><img src="img/p-uphill-jersey-1.webp" width="800" height="800" alt="Uphill jersey" loading="lazy"><img src="img/p-uphill-jersey-2.webp" width="800" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Uphill jersey</h3><div class="cena">129 zł<span>Szczegóły</span></div></a><a class="prod" href="produkt-flex-jersey.html" data-kat="bike" data-typ="koszulki"><div class="foto"><img src="img/p-flex-jersey-1.webp" width="789" height="800" alt="Flex jersey" loading="lazy"><img src="img/p-flex-jersey-2.webp" width="789" height="800" alt="" loading="lazy"><span class="zn">Też z Twoją grafiką</span></div><div class="kat">Bike</div><h3>Flex jersey</h3><div class="cena">139 zł<span>Szczegóły</span></div></a></div>
   <p class="wiecej"><a class="btn btn-g" href="kolekcja.html">Cała kolekcja</a></p>
  </div>
 </section>
@@ -501,8 +606,8 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
 <footer>
  <div class="wrap">
   <div class="st-siatka">
-   <div><img src="img/logo-biale.webp" width="538" height="103" alt="STIGMA Racing" loading="lazy"><p>Polska marka odzieży MX, Enduro i DH. Kolekcja Bike i Moto / ATV, projekty custom dla zawodników i całych teamów.</p></div>
-   <div><h4>Oferta</h4><ul><li><a href="kolekcja.html?k=bike">Odzież Bike</a></li><li><a href="kolekcja.html?k=moto">Odzież Moto / ATV</a></li><li><a href="custom.html">Custom i teamy</a></li><li><a href="zamow.html">Zamów strój</a></li></ul></div>
+   <div><img src="img/logo-stigma-biale.svg" width="1091" height="304" alt="STIGMA Racing" loading="lazy"><p>Polska marka odzieży MX, Enduro i DH. Kolekcja Bike i Moto / ATV, projekty custom dla zawodników i całych teamów.</p></div>
+   <div><h4>Oferta</h4><ul><li><a href="kolekcja.html?k=bike">Odzież Bike</a></li><li><a href="kolekcja.html?k=moto">Odzież Moto / ATV</a></li><li><a href="materialy.html">Materiały</a></li><li><a href="custom.html">Custom i teamy</a></li><li><a href="zamow.html">Zamów strój</a></li></ul></div>
    <div><h4>Marka</h4><ul><li><a href="realizacje.html">Realizacje</a></li><li><a href="o-marce.html">O marce</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
    <div><h4>Kontakt</h4><ul><li><a href="tel:+48664969277">+48 664 969 277</a></li><li><a href="mailto:info@stigmaracing.com">info@stigmaracing.com</a></li><li>pn-pt 9:00 - 17:00</li><li>Bielsko-Biała</li></ul></div>
   </div>
@@ -530,6 +635,11 @@ dialog.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain}
   fot.forEach(function(im,i){im.closest('button').addEventListener('click',function(){pokaz(i);lb.showModal()})});
   lb.addEventListener('click',function(e){var k=e.target.dataset.k;if(k==='0'||e.target===lb)lb.close();else if(k)pokaz(nr+ +k)});
   document.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowRight')pokaz(nr+1);if(e.key==='ArrowLeft')pokaz(nr-1)});}
+ var hs=document.querySelectorAll('.slajd');
+ if(hs.length>1){var hk=document.querySelectorAll('.hf-k button'),hn=0,ht,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hp(i){hs[hn].classList.remove('akt');hk[hn].removeAttribute('aria-current');hn=(i+hs.length)%hs.length;hs[hn].classList.add('akt');hk[hn].setAttribute('aria-current','true')}
+  function hstart(){clearInterval(ht);if(!red)ht=setInterval(function(){if(!document.hidden)hp(hn+1)},6000)}
+  hk.forEach(function(b,i){b.addEventListener('click',function(){hp(i);hstart()})});hstart();}
  var m=document.querySelector('.mapa');
  if(m){if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){m.src=m.dataset.src;o.disconnect()}},{rootMargin:'300px'}).observe(m)}else{m.src=m.dataset.src}}
 })();
